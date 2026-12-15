@@ -9,7 +9,7 @@
 import { bumpLabel } from '@/lib/site';
 import { BUMP_GUIDES, BUMP_IMAGE, BUMP_TITLE } from '@/lib/offer';
 import { asset } from '@/app/_landing/asset-version';
-import { CheckIcon } from '@/components/shared/icons';
+import { GuideIcon } from './GuideIcon';
 
 export function OrderBump({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
   return (
@@ -44,8 +44,8 @@ export function OrderBump({ on, onChange }: { on: boolean; onChange: (v: boolean
       <ul className="bump-list">
         {BUMP_GUIDES.map((g) => (
           <li key={g.title}>
-            <span className="ck" aria-hidden>
-              <CheckIcon size={10} />
+            <span className="bump-ic" aria-hidden>
+              <GuideIcon name={g.icon} />
             </span>
             <span>
               <b>{g.title}</b>

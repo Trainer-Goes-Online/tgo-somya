@@ -77,9 +77,52 @@
     grid-template-columns: minmax(0, 1fr) minmax(320px, 372px);
     align-items: start; gap: 32px;
   }
-  .sm-pay .pay-sum-col { order: 0; position: sticky; top: 26px; }
+  /* Coach card + summary is usually taller than the screen, so it pins by its
+     BOTTOM edge: scrolls up with the form, then holds with the total in view. */
+  .sm-pay .pay-sum-col { order: 0; position: sticky; bottom: 26px; align-self: end; }
 
   .sm-pay .pay-mast h1 { max-width: 26ch; }
+}
+@media (min-width: 1000px) and (min-height: 900px) {
+  .sm-pay .pay-sum-col { top: 26px; bottom: auto; align-self: start; }
+}
+
+/* ── Coach card, above the order summary ───────────────────────────── */
+.sm-pay .coach {
+  display: flex; align-items: stretch; gap: 15px;
+  margin-bottom: 16px; padding: 14px;
+  background: var(--card, #fff);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+}
+.sm-pay .coach-img {
+  flex: 0 0 100px; width: 100px; height: auto; min-height: 160px; max-width: none;
+  object-fit: cover; object-position: center top;
+  border: 1px solid var(--brand-ring); border-radius: var(--r);
+}
+.sm-pay .coach-body { flex: 1 1 auto; min-width: 0; align-self: center; }
+.sm-pay .coach-eyebrow {
+  font-size: 10px; font-weight: 700; line-height: 1.5;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+.sm-pay .coach-name {
+  margin-top: 3px;
+  font-family: var(--fh); font-weight: var(--fh-weight, 400);
+  font-size: 30px; line-height: 1.1; color: var(--brand-deep);
+}
+.sm-pay .coach-role {
+  margin-top: 4px;
+  font-size: 10.5px; font-weight: 800; line-height: 1.5;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--brand);
+}
+.sm-pay .coach-bio { margin-top: 8px; font-size: 13px; line-height: 1.6; color: var(--ink-soft); }
+.sm-pay .coach-bio strong { color: var(--ink); font-weight: 700; }
+@media (max-width: 400px) {
+  .sm-pay .coach { gap: 13px; padding: 12px; }
+  .sm-pay .coach-eyebrow { font-size: 9.5px; letter-spacing: .05em; }
+  .sm-pay .coach-name { font-size: 28px; }
+  .sm-pay .coach-role { font-size: 10px; letter-spacing: .03em; }
 }
 
 .sm-pay .pay-card {
@@ -168,25 +211,6 @@
   background: var(--action-fill, var(--brand-soft));
   font-size: 13.5px; line-height: 1.55; color: var(--ink);
 }
-
-.sm-pay .pay-note {
-  display: flex; align-items: flex-start; gap: 12px;
-  margin-top: 22px; padding: 15px 17px;
-  border: 1px solid var(--brand-ring);
-  border-left: 4px solid var(--brand);
-  border-radius: 0 var(--r) var(--r) 0;
-  background: var(--brand-fill, var(--brand-soft));
-}
-.sm-pay .pay-note-chip {
-  flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%;
-  display: grid; place-items: center; margin-top: 1px;
-  background: var(--brand); color: #fff;
-}
-.sm-pay .pay-note p {
-  margin: 0; font-family: var(--fb);
-  font-size: 13px; line-height: 1.65; color: var(--ink);
-}
-.sm-pay .pay-note strong { color: var(--brand-deep); font-weight: 700; }
 
 .sm-pay .pay-ack {
   display: flex; align-items: flex-start; gap: 11px;
@@ -308,13 +332,6 @@
 }
 @media (min-width: 640px) { .sm-pay .sum { padding: 26px 24px 28px; } }
 
-.sm-pay .sum-title {
-  display: block;
-  font-family: var(--fh); font-weight: var(--fh-weight, 400);
-  font-size: 25px; line-height: 1.2; letter-spacing: -.01em; color: var(--brand-deep);
-  margin: 12px 0 0;
-}
-
 .sm-pay .sum-lead {
   display: flex; align-items: flex-start; gap: 13px;
   margin-top: 20px; padding: 13px;
@@ -343,11 +360,7 @@
   color: var(--ink); font-variant-numeric: tabular-nums;
 }
 
-.sm-pay .sum-sub {
-  margin: 20px 0 10px;
-  font-family: var(--fb); font-size: 10.5px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
-}
+.sm-pay .sum-head { margin-bottom: 18px; }
 .sm-pay .sum-covers { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 11px; }
 .sm-pay .sum-covers li {
   display: flex; gap: 10px;
@@ -385,21 +398,6 @@
 .sm-pay .sum-method svg { flex: 0 0 19px; width: 19px; height: 19px; margin-top: 1px; color: var(--brand); }
 .sm-pay .sum-method b { display: block; font-size: 13px; font-weight: 700; color: var(--ink); }
 .sm-pay .sum-method span { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
-
-.sm-pay .sum-scope {
-  margin-top: 18px; padding: 14px 15px;
-  background: var(--brand-fill, var(--brand-soft));
-  border: 1px solid var(--brand-ring);
-  border-left: 3px solid var(--brand);
-  border-radius: 0 var(--r-sm) var(--r-sm) 0;
-}
-.sm-pay .sum-scope b {
-  display: block; margin-bottom: 6px;
-  font-family: var(--fb); font-size: 10.5px; font-weight: 700;
-  letter-spacing: .14em; text-transform: uppercase; color: var(--ink);
-}
-.sm-pay .sum-scope p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--ink); }
-.sm-pay .sum-scope p + p { margin-top: 8px; }
 
 @media (max-width: 560px) {
   .sm-pay .pay-body { padding: 32px 0 56px; }
@@ -450,10 +448,6 @@
   .sm-pay { padding-bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
 }
 
-.sm-pay .sum-lead-ph {
-  display: grid; place-items: center;
-  font-family: var(--fh); font-size: 20px; color: #fff; letter-spacing: -.01em;
-}
 .sm-pay .sum-todo { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); }
 
 /* ── Themed dropdown (replaces native <select>) ─────────────────────── */
@@ -693,13 +687,14 @@
   list-style: none; margin: 16px 0 0; padding: 0 20px 20px;
   display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px;
 }
-.sm-pay .bump-list li { display: flex; gap: 10px; }
-.sm-pay .bump-list .ck {
-  flex: 0 0 18px; width: 18px; height: 18px; margin-top: 2px;
-  border-radius: 50%; display: grid; place-items: center;
-  background: var(--brand-soft); color: var(--brand-deep);
+.sm-pay .bump-list li { display: flex; gap: 12px; }
+.sm-pay .bump-ic {
+  flex: 0 0 38px; width: 38px; height: 38px;
+  display: grid; place-items: center;
+  background: var(--card, #fff); color: var(--brand-deep);
+  border: 1px solid var(--brand-ring); border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(var(--brand-rgb), .12);
 }
-.sm-pay .bump-list .ck svg { width: 10px; height: 10px; stroke: currentColor; fill: none; stroke-width: 3.2; }
 .sm-pay .bump-list b {
   display: block; font-size: 13.5px; font-weight: 700; line-height: 1.4; color: var(--ink);
 }
@@ -743,7 +738,7 @@
 .sm-pay .bump-mini input:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 
 /* Summary line item */
-.sm-pay .sum-bump { margin-top: 10px; animation: bump-in .3s ease both; border-color: var(--brand-ring); }
+.sm-pay .sum-bump { margin-top: 20px; animation: bump-in .3s ease both; border-color: var(--brand-ring); }
 .sm-pay .sum-bump-chip { object-position: center; border-color: rgba(232, 162, 58, .55); }
 .sm-pay .sum-bump .sum-lead-price { color: var(--brand-deep); }
 
@@ -792,15 +787,77 @@
   .sm-pay .bump-toggle-text { font-size: 12.5px; letter-spacing: .05em; }
 }
 
-/* Mobile strip-down. Kept LAST: same specificity as the rules it hides, so source order decides. */
+/* Mobile-only pieces: step indicator, accordion button, short form hint. */
+.sm-pay .pay-steps,
+.sm-pay .sum-acc,
+.sm-pay .pay-hint-m { display: none; }
+
+/* Mobile layout. Kept LAST: same specificity as the rules it hides, so source order decides. */
 @media (max-width: 999px) {
-  .sm-pay .sum-title,
-  .sm-pay .sum-details,
+  .sm-pay .pay-body { padding-top: 20px; }
+  .sm-pay .pay-grid { gap: 14px; }
+
+  .sm-pay .pay-steps {
+    display: flex; justify-content: space-between;
+    max-width: 440px; margin: 0 auto 18px; padding: 0; list-style: none;
+  }
+  .sm-pay .pay-steps li {
+    position: relative; flex: 1 1 0;
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    font-size: 9.5px; font-weight: 700; line-height: 1.3; letter-spacing: .05em;
+    text-align: center; text-transform: uppercase; white-space: nowrap;
+    color: var(--muted);
+  }
+  .sm-pay .pay-steps li.now { color: var(--ink); }
+  .sm-pay .pay-steps li + li::before {
+    content: ""; position: absolute; top: 12px; left: 0;
+    width: 18px; height: 1px; margin-left: -9px; background: var(--border-strong);
+  }
+  .sm-pay .pay-step-dot {
+    width: 25px; height: 25px; border-radius: 50%;
+    display: grid; place-items: center;
+    border: 1px solid var(--border-strong); background: var(--card, #fff);
+    font-size: 11.5px; letter-spacing: 0;
+  }
+  .sm-pay .pay-steps li.now .pay-step-dot {
+    background: var(--brand); border-color: var(--brand); color: #fff;
+  }
+
+  /* Off-screen, not display:none, so the page keeps its h1 for screen readers. */
+  .sm-pay .pay-mast {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+
+  .sm-pay .coach { margin-bottom: 14px; }
+
+  .sm-pay .sum { padding: 0; }
+  .sm-pay .sum-acc {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    width: 100%; min-height: 52px; padding: 14px 17px;
+    border: 0; border-radius: var(--r-lg); background: none; cursor: pointer;
+    font-family: var(--fb); font-size: 14px; font-weight: 700; line-height: 1.4;
+    text-align: left; color: var(--brand-deep);
+  }
+  @media (max-width: 400px) {
+    .sm-pay .sum-acc { gap: 8px; padding: 14px 15px; font-size: 13px; letter-spacing: -.01em; }
+  }
+  .sm-pay .sum-acc:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .sm-pay .sum-acc svg { flex: 0 0 18px; color: var(--brand); transition: transform .2s ease; }
+  .sm-pay .sum-acc[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .sm-pay .sum-details { display: none; padding: 2px 17px 18px; }
+  .sm-pay .sum-details.is-open { display: block; animation: bump-in .22s ease both; }
+
+  .sm-pay .sum-head,
+  .sm-pay .sum-bump,
   .sm-pay .sum-rule,
   .sm-pay .sum-total,
   .sm-pay .sum-method,
   .sm-pay .pay-card h2,
-  .sm-pay .pay-card .pay-hint { display: none; }
-  .sm-pay .pay-card .pay-note { margin-top: 14px; }
-  .sm-pay .pay-fields { margin-top: 16px; }
+  .sm-pay .pay-card .pay-hint,
+  .sm-pay .pay-fields > label > .f-note { display: none; }
+  .sm-pay .pay-hint-m {
+    display: block; margin: 9px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-soft);
+  }
+  .sm-pay .pay-fields { margin-top: 20px; }
 }

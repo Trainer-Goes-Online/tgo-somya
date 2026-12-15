@@ -23,22 +23,21 @@ import {
   GUARANTEE_NAME,
   OFFER_PENDING,
   START_COVERS,
-  START_SCOPE,
   START_TITLE,
-  START_WITH,
 } from '@/lib/offer';
 import { collectSignals } from '@/lib/client-signals';
 import { trackAddToCart, trackBeginCheckout, trackBumpAdded, trackInitiateCheckout } from '@/lib/track';
+import { CoachCard } from './CoachCard';
 import { OrderBump, OrderBumpMini } from './OrderBump';
 import { ThemedSelect } from './ThemedSelect';
 import { asset } from '@/app/_landing/asset-version';
 import { SiteFooter } from '@/components/shared/SiteFooter';
 import { PaymentLogos } from '@/components/shared/PaymentLogos';
 import {
-  AlertIcon,
   ArrowRightIcon,
   CardIcon,
   CheckIcon,
+  CaretDownIcon,
   LockIcon,
   ShieldCheckIcon,
 } from '@/components/shared/icons';
@@ -48,8 +47,6 @@ declare global {
     Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
   }
 }
-
-const PHOTO_SRC = '/somya/somya-circle.webp';
 
 /** ⚠️ No square logo supplied. Razorpay renders `image` in its own iframe, so
  *  it must be an absolute url: `${window.location.origin}${asset(SQUARE_LOGO)}`. */
@@ -295,6 +292,22 @@ export default function CheckoutPage() {
             </div>
           )}
 
+          {/* Mobile only, in place of the masthead. */}
+          <ol className="pay-steps" aria-label="Progress">
+            <li className="now" aria-current="step">
+              <span className="pay-step-dot" aria-hidden>1</span>
+              Confirm your call
+            </li>
+            <li>
+              <span className="pay-step-dot" aria-hidden>2</span>
+              Pick your time
+            </li>
+            <li>
+              <span className="pay-step-dot" aria-hidden>3</span>
+              Call booked
+            </li>
+          </ol>
+
           <div className="pay-mast">
             <span className="pay-pill">
               <ShieldCheckIcon size={13} />
@@ -314,19 +327,7 @@ export default function CheckoutPage() {
               <p className="pay-eyebrow">YOUR DETAILS</p>
               <h2>Where should we reach you?</h2>
               <p className="pay-hint">We use these to arrange your call and send your receipt.</p>
-
-              <div className="pay-note" role="note">
-                <span className="pay-note-chip" aria-hidden>
-                  <AlertIcon size={13} />
-                </span>
-                <p>
-                  <strong>Important: please don&rsquo;t close this page after paying.</strong> The
-                  moment your payment succeeds, please wait up to <strong>10 seconds</strong>{' '}
-                  without closing or refreshing this tab. You&rsquo;ll then be taken automatically
-                  to the calendar to <strong>pick your preferred date and time</strong>.{' '}
-                  <strong>Leaving early may stop your booking from being completed.</strong>
-                </p>
-              </div>
+              <p className="pay-hint-m">Your booking confirmation is sent here.</p>
 
               <div className="pay-fields">
                 <div className="pay-two">
@@ -475,6 +476,7 @@ export default function CheckoutPage() {
             </form>
 
             <div className="pay-sum-col">
+              <CoachCard />
               <OrderSummary bump={bump} totalLabel={totalLabel} />
             </div>
           </div>
@@ -524,42 +526,25 @@ function CtaLabel({ total }: { total: string }) {
   return <span>Book My Consultation Now - {total}</span>;
 }
 
+/** Desktop: what is included, then the total. Mobile: only the list, as an
+ *  accordion, since the docked bar already carries the total. */
 function OrderSummary({ bump, totalLabel }: { bump: boolean; totalLabel: string }) {
+  const [open, setOpen] = useState(false);
   return (
     <div className="sum">
-      <p className="pay-eyebrow">ORDER SUMMARY</p>
-      <h2 className="sum-title">What you are paying for</h2>
+      <p className="pay-eyebrow sum-head">WHAT IS INCLUDED</p>
+      <button
+        type="button"
+        className="sum-acc"
+        aria-expanded={open}
+        aria-controls="sum-details"
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span>What&rsquo;s included in your {feeLabel} consultation</span>
+        <CaretDownIcon size={18} />
+      </button>
 
-      <div className="sum-lead">
-        {PHOTO_SRC ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="sum-lead-chip" src={asset(PHOTO_SRC)} alt="" aria-hidden width={52} height={52} />
-        ) : (
-          <span className="sum-lead-chip sum-lead-ph" aria-hidden>
-            SL
-          </span>
-        )}
-        <span className="sum-lead-body">
-          <b>{START_TITLE}</b>
-          <span>{START_WITH}</span>
-        </span>
-        <span className="sum-lead-price">{feeLabel}</span>
-      </div>
-
-      {bump && (
-        <div className="sum-lead sum-bump">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="sum-lead-chip sum-bump-chip" src={asset(BUMP_THUMB)} alt="" aria-hidden width={52} height={52} />
-          <span className="sum-lead-body">
-            <b>{BUMP_GUIDES.length} Ready-to-Use Guides</b>
-            <span>One-time add-on &middot; PDF pack</span>
-          </span>
-          <span className="sum-lead-price">+{bumpLabel}</span>
-        </div>
-      )}
-
-      <div className="sum-details">
-        <p className="sum-sub">WHAT IS INCLUDED</p>
+      <div id="sum-details" className={`sum-details${open ? ' is-open' : ''}`}>
         {START_COVERS.length > 0 ? (
           <ul className="sum-covers">
             {START_COVERS.map((c) => (
@@ -576,6 +561,18 @@ function OrderSummary({ bump, totalLabel }: { bump: boolean; totalLabel: string 
         )}
       </div>
 
+      {bump && (
+        <div className="sum-lead sum-bump">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="sum-lead-chip sum-bump-chip" src={asset(BUMP_THUMB)} alt="" aria-hidden width={52} height={52} />
+          <span className="sum-lead-body">
+            <b>{BUMP_GUIDES.length} Ready-to-Use Guides</b>
+            <span>One-time add-on &middot; PDF pack</span>
+          </span>
+          <span className="sum-lead-price">+{bumpLabel}</span>
+        </div>
+      )}
+
       <div className="sum-rule" />
 
       <div className="sum-total">
@@ -591,11 +588,6 @@ function OrderSummary({ bump, totalLabel }: { bump: boolean; totalLabel: string 
           <b>UPI &middot; Cards &middot; NetBanking</b>
           <span>Paid securely through Razorpay.</span>
         </span>
-      </div>
-
-      <div className="sum-scope">
-        <b>What this {feeLabel} covers</b>
-        <p>{START_SCOPE}</p>
       </div>
     </div>
   );
