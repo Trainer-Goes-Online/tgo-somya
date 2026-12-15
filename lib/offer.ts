@@ -12,6 +12,15 @@ export const START_WITH = 'With Somya Luhadia';
 
 export const START_DURATION = '30 min';
 
+/** The coach card on /checkout. Facts from the landing copy's bio (beat 5b). */
+export const COACH = {
+  name: 'Somya Luhadia',
+  role: 'ISSA Certified Nutritionist',
+  experience: '11+ years of coaching',
+  audience: '1.5M+ social media audience',
+  photo: '/somya/somya-checkout.webp',
+} as const;
+
 /** What the consultation covers, as line items, from FAQ 8. */
 export const START_COVERS: string[] = [
   'Your health history, weight concerns, previous attempts, current lifestyle and conception goals',
@@ -35,11 +44,13 @@ export const GA4_ITEM_ID = 'somya-start';
 export const BUMP_TITLE = '4 ready-to-use guides for your fertility & weight-loss goals.';
 
 /** One line per PDF. Titles and taglines are the guides' own cover copy. */
-export const BUMP_GUIDES: { title: string; sub: string }[] = [
-  { title: 'Pre-Pregnancy Weight-Loss Foods Guide', sub: 'Everyday foods & smarter portion choices' },
-  { title: 'PCOD-Friendly Recipe Guide', sub: '5 easy meals & snacks for busy days' },
-  { title: 'Hormone-Friendly Drinks Guide', sub: '5 easy drinks with everyday ingredients' },
-  { title: 'Healthy Eating-Out Guide', sub: 'Smarter choices for restaurants & office meals' },
+export type BumpIcon = 'bowl' | 'pot' | 'drink' | 'cutlery';
+
+export const BUMP_GUIDES: { title: string; sub: string; icon: BumpIcon }[] = [
+  { title: 'Pre-Pregnancy Weight-Loss Foods Guide', sub: 'Everyday foods & smarter portion choices', icon: 'bowl' },
+  { title: 'PCOD-Friendly Recipe Guide', sub: '5 easy meals & snacks for busy days', icon: 'pot' },
+  { title: 'Hormone-Friendly Drinks Guide', sub: '5 easy drinks with everyday ingredients', icon: 'drink' },
+  { title: 'Healthy Eating-Out Guide', sub: 'Smarter choices for restaurants & office meals', icon: 'cutlery' },
 ];
 
 /** Bundle artwork. Original in assets-source/bump-guide-bundle.png; go through asset(). */
