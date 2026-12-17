@@ -27,6 +27,7 @@ import {
 } from '@/lib/offer';
 import { collectSignals } from '@/lib/client-signals';
 import { trackAddToCart, trackBeginCheckout, trackBumpAdded, trackInitiateCheckout } from '@/lib/track';
+import { CHRISTMAS_BAR, ChristmasBar } from './ChristmasBar';
 import { CoachCard } from './CoachCard';
 import { OrderBump, OrderBumpMini } from './OrderBump';
 import { ThemedSelect } from './ThemedSelect';
@@ -251,7 +252,10 @@ export default function CheckoutPage() {
   };
 
   return (
-    <div className="sm-pay">
+    <div className={CHRISTMAS_BAR ? 'sm-pay sm-xmas' : 'sm-pay'}>
+      {CHRISTMAS_BAR ? (
+        <ChristmasBar />
+      ) : (
       <div className="checkout-announce" role="region" aria-label="Checkout trust">
         <span className="checkout-announce-item">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -277,6 +281,7 @@ export default function CheckoutPage() {
           Razorpay Verified · 256-bit SSL
         </span>
       </div>
+      )}
 
       <section className="pay-body">
         <div className="wrap">
