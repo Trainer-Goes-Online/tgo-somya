@@ -3,13 +3,14 @@
 import { useEffect, useState } from 'react';
 
 import { asset } from '@/app/_landing/asset-version';
+import { feeLabel } from '@/lib/site';
 
 /** Temporary Christmas top bar and pay-button colours. Set to false to bring the usual ones back. */
 export const CHRISTMAS_BAR = true;
 
 const SANTA = asset('/xmas/santa.webp');
 const SANTA_WAIT_MS = 2500;
-const TITLE = 'Unwrap Your Christmas Gift';
+const TITLE = `₹999 CONSULTATION AT JUST ${feeLabel}!`;
 
 /* eslint-disable @next/next/no-img-element */
 export function ChristmasBar() {
@@ -54,7 +55,7 @@ export function ChristmasBar() {
         </span>
       )}
       <img className="xmas-art xmas-snowman" src={asset('/xmas/snowman.svg')} alt="" width={803} height={965} decoding="async" />
-      <p className="xmas-kicker">CHRISTMAS FESTIVAL OFFER</p>
+      <p className="xmas-kicker">LIMITED-TIME CHRISTMAS OFFER</p>
       <p className="xmas-title">
         <span className="xmas-sr">{TITLE}</span>
         <span aria-hidden>
@@ -65,7 +66,7 @@ export function ChristmasBar() {
           ))}
         </span>
       </p>
-      <p className="xmas-sub">Your exclusive festive offer awaits.</p>
+      <p className="xmas-sub">Claim your festive price before the offer ends.</p>
     </div>
   );
 }
